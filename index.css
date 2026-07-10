@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Typography ─────────────────────────────────────────── */
+.font-display { font-family: 'Outfit', sans-serif; }
+.font-body    { font-family: 'Inter',  sans-serif; }
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+* { scrollbar-width: thin; }
+::-webkit-scrollbar               { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb         { background: rgba(140,110,255,0.35); border-radius: 999px; }
+::-webkit-scrollbar-track         { background: transparent; }
+
+/* ── sg-pop (logo / icon entrance) ─────────────────────── */
+@keyframes sg-pop {
+  0%   { transform: scale(0.4); opacity: 0; }
+  60%  { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.sg-pop { animation: sg-pop 0.45s cubic-bezier(.17,.89,.32,1.49); }
+
+/* ── sg-heart-burst (double-tap like) ──────────────────── */
+@keyframes sg-heart {
+  0%   { transform: scale(0);   opacity: 0; }
+  15%  { transform: scale(1.2); opacity: 1; }
+  30%  { transform: scale(0.95); }
+  45%  { transform: scale(1.05); }
+  60%  { transform: scale(1); }
+  80%  { opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+.sg-heart-burst { animation: sg-heart 0.9s ease-out forwards; }
+
+/* ── sg-slidein (sheets, toasts) ───────────────────────── */
+@keyframes sg-slidein {
+  from { transform: translateY(12px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.sg-slidein  { animation: sg-slidein 0.35s ease-out both; }
+.sg-fade-in  { animation: sg-slidein 0.30s ease-out both; }
+
+/* ── sg-shimmer (skeleton loader) ──────────────────────── */
+@keyframes sg-shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+.sg-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255,255,255,0)    0%,
+    rgba(255,255,255,0.25) 50%,
+    rgba(255,255,255,0)    100%
+  );
+  background-size: 400px 100%;
+  background-repeat: no-repeat;
+  animation: sg-shimmer 1.4s infinite;
+}
+
+/* ── sg-splash-ring (splash screen pulse) ──────────────── */
+@keyframes sg-splash-ring {
+  0%   { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(2.2); opacity: 0;   }
+}
+.sg-splash-ring { animation: sg-splash-ring 1.6s ease-out infinite; }
+
+/* ── Range input thumb ──────────────────────────────────── */
+input[type=range].sg-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 14px;
+  width:  14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8B5CF6, #EC4899);
+  cursor: pointer;
+}
